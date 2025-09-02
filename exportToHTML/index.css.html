@@ -1,0 +1,189 @@
+<html>
+<head>
+<title>index.css</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #d5b778;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #bababa;}
+.s6 { color: #bcbec4;}
+.s7 { color: #56a8f5;}
+.s8 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+index.css</font>
+</center></td></tr></table>
+<pre><span class="s0">@import </span><span class="s2">url</span><span class="s3">(</span><span class="s4">&quot;https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap&quot;</span><span class="s3">);</span>
+<span class="s0">@import </span><span class="s2">url</span><span class="s3">(</span><span class="s4">&quot;https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap&quot;</span><span class="s3">);</span>
+
+<span class="s0">@import </span><span class="s4">&quot;tailwindcss&quot;</span><span class="s3">;</span>
+
+<span class="s0">@theme </span><span class="s3">{</span>
+    <span class="s5">--color-primary</span><span class="s6">: </span><span class="s7">#030014</span><span class="s3">;</span>
+
+    <span class="s5">--color-light-100</span><span class="s6">: </span><span class="s7">#cecefb</span><span class="s3">;</span>
+    <span class="s5">--color-light-200</span><span class="s6">: </span><span class="s7">#a8b5db</span><span class="s3">;</span>
+
+    <span class="s5">--color-gray-100</span><span class="s6">: </span><span class="s7">#9ca4ab</span><span class="s3">;</span>
+
+    <span class="s5">--color-dark-100</span><span class="s6">: </span><span class="s7">#0f0d23</span><span class="s3">;</span>
+
+    <span class="s5">--font-dm-sans</span><span class="s6">: </span><span class="s4">DM Sans</span><span class="s3">, </span><span class="s4">sans-serif</span><span class="s3">;</span>
+
+    <span class="s5">--breakpoint-xs</span><span class="s6">: </span><span class="s8">480</span><span class="s4">px</span><span class="s3">;</span>
+
+    <span class="s5">--background-image-hero-pattern</span><span class="s6">: </span><span class="s2">url</span><span class="s3">(</span><span class="s4">&quot;/hero-bg.png&quot;</span><span class="s3">);</span>
+<span class="s3">}</span>
+
+<span class="s0">@layer </span><span class="s2">base </span><span class="s3">{</span>
+    <span class="s2">body </span><span class="s3">{</span>
+        <span class="s5">font-family</span><span class="s6">: </span><span class="s4">&quot;DM Sans&quot;</span><span class="s3">, </span><span class="s4">serif</span><span class="s3">;</span>
+        <span class="s5">font-optical-sizing</span><span class="s6">: </span><span class="s4">auto</span><span class="s3">;</span>
+        <span class="s5">background</span><span class="s6">: </span><span class="s7">#030014</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s2">h1 </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">mx-auto </span><span class="s4">max-w-4xl text-center text-5xl font-bold leading-tight tracking-</span><span class="s3">[-</span><span class="s8">1</span><span class="s3">%] </span><span class="s4">text-white sm</span><span class="s6">:</span><span class="s4">text-</span><span class="s3">[</span><span class="s8">64</span><span class="s2">px</span><span class="s3">] </span><span class="s4">sm</span><span class="s6">:</span><span class="s4">leading-</span><span class="s3">[</span><span class="s8">76</span><span class="s2">px</span><span class="s3">];</span>
+    <span class="s3">}</span>
+
+    <span class="s2">h2 </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">text-2xl </span><span class="s4">font-bold text-white sm</span><span class="s6">:</span><span class="s4">text-3xl</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s2">main </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">min-h-screen </span><span class="s4">relative bg-primary</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s2">header </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">sm</span><span class="s6">:</span><span class="s4">mt-10 mt-5</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s2">header img </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">w-full </span><span class="s4">max-w-lg h-auto object-contain mx-auto drop-shadow-md</span><span class="s3">;</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+
+<span class="s0">@layer </span><span class="s2">components </span><span class="s3">{</span>
+    <span class="s3">.</span><span class="s2">pattern </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">bg-hero-pattern </span><span class="s4">w-full h-screen bg-center bg-cover absolute z-0</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s3">.</span><span class="s2">wrapper </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">px-5 </span><span class="s4">py-12 xs</span><span class="s6">:</span><span class="s4">p-10 max-w-7xl mx-auto flex flex-col relative z-10</span><span class="s3">;</span>
+    <span class="s3">}</span>
+
+    <span class="s3">.</span><span class="s2">trending </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">mt-20</span><span class="s3">;</span>
+
+        <span class="s2">&amp; ul </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">flex </span><span class="s4">flex-row overflow-y-auto gap-5 -mt-10 w-full hide-scrollbar</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; ul li </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">min-w-</span><span class="s3">[</span><span class="s8">230</span><span class="s2">px</span><span class="s3">] </span><span class="s4">flex flex-row items-center</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; ul li p </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">fancy-text </span><span class="s4">mt-</span><span class="s3">[</span><span class="s8">22</span><span class="s2">px</span><span class="s3">] </span><span class="s4">text-nowrap</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; ul li img </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">w-</span><span class="s3">[</span><span class="s8">127</span><span class="s2">px</span><span class="s3">] </span><span class="s4">h-</span><span class="s3">[</span><span class="s8">163</span><span class="s2">px</span><span class="s3">] </span><span class="s4">rounded-lg object-cover -ml-3</span><span class="s8">.5</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s3">.</span><span class="s2">search </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">w-full </span><span class="s4">bg-light-100</span><span class="s3">/</span><span class="s8">5 </span><span class="s4">px-4 py-3 rounded-lg mt-10 max-w-3xl mx-auto</span><span class="s3">;</span>
+
+        <span class="s2">&amp; div </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">relative </span><span class="s4">flex items-center</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; img </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">absolute </span><span class="s4">left-2 h-5 w-5</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; input </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">w-full </span><span class="s4">bg-transparent py-2 sm</span><span class="s6">:</span><span class="s4">pr-10 pl-10 text-base text-gray-200 placeholder-light-200 outline-hidden</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s3">.</span><span class="s2">all-movies </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">space-y-9</span><span class="s3">;</span>
+
+        <span class="s2">&amp; ul </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">grid </span><span class="s4">grid-cols-1 gap-5 xs</span><span class="s6">:</span><span class="s4">grid-cols-2 md</span><span class="s6">:</span><span class="s4">grid-cols-3 lg</span><span class="s6">:</span><span class="s4">grid-cols-4</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s3">.</span><span class="s2">movie-card </span><span class="s3">{</span>
+        <span class="s0">@apply </span><span class="s5">bg-dark-100 </span><span class="s4">p-5 rounded-2xl shadow-inner shadow-light-100</span><span class="s3">/</span><span class="s8">10</span><span class="s3">;</span>
+
+        <span class="s2">&amp; img </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">rounded-lg </span><span class="s4">h-auto w-full</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; h3 </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">text-white </span><span class="s4">font-bold text-base line-clamp-1</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">content </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">mt-2 </span><span class="s4">flex flex-row items-center flex-wrap gap-2</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">rating </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">flex </span><span class="s4">flex-row items-center gap-1</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">rating img </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">size-4 </span><span class="s4">object-contain</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">rating p </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">font-bold </span><span class="s4">text-base text-white</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">content span </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">text-sm </span><span class="s4">text-gray-100</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">content </span><span class="s3">.</span><span class="s2">lang </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">capitalize </span><span class="s4">text-gray-100 font-medium text-base</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">&amp; </span><span class="s3">.</span><span class="s2">content </span><span class="s3">.</span><span class="s2">year </span><span class="s3">{</span>
+            <span class="s0">@apply </span><span class="s5">text-gray-100 </span><span class="s4">font-medium text-base</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+
+<span class="s0">@utility </span><span class="s2">text-gradient </span><span class="s3">{</span>
+    <span class="s0">@apply </span><span class="s5">bg-linear-to-r </span><span class="s4">from-</span><span class="s3">[</span><span class="s7">#D6C7FF</span><span class="s3">] </span><span class="s4">to-</span><span class="s3">[</span><span class="s7">#AB8BFF</span><span class="s3">] </span><span class="s4">bg-clip-text text-transparent</span><span class="s3">;</span>
+<span class="s3">}</span>
+
+<span class="s0">@utility </span><span class="s2">fancy-text </span><span class="s3">{</span>
+    <span class="s5">-webkit-text-stroke</span><span class="s6">: </span><span class="s8">5</span><span class="s4">px </span><span class="s2">rgba</span><span class="s3">(</span><span class="s8">206</span><span class="s3">, </span><span class="s8">206</span><span class="s3">, </span><span class="s8">251</span><span class="s3">, </span><span class="s8">0.5</span><span class="s3">);</span>
+    <span class="s5">font-size</span><span class="s6">: </span><span class="s8">190</span><span class="s4">px</span><span class="s3">;</span>
+    <span class="s5">font-family</span><span class="s6">: </span><span class="s4">&quot;Bebas Neue&quot;</span><span class="s3">, </span><span class="s4">sans-serif</span><span class="s3">;</span>
+<span class="s3">}</span>
+
+<span class="s0">@utility </span><span class="s2">hide-scrollbar </span><span class="s3">{</span>
+    <span class="s5">-ms-overflow-style</span><span class="s6">: </span><span class="s4">none</span><span class="s3">;</span>
+    <span class="s5">scrollbar-width</span><span class="s6">: </span><span class="s4">none</span><span class="s3">;</span>
+
+    <span class="s2">&amp;</span><span class="s6">::</span><span class="s2">-webkit-scrollbar </span><span class="s3">{</span>
+        <span class="s5">display</span><span class="s6">: </span><span class="s4">none</span><span class="s3">;</span>
+
+    <span class="s3">}</span>
+<span class="s3">}</span>
+
+</pre>
+</body>
+</html>

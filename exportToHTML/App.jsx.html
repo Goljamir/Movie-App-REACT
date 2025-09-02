@@ -1,0 +1,84 @@
+<html>
+<head>
+<title>App.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #d5b778;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+App.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React</span><span class="s2">, { </span><span class="s1">useEffect</span><span class="s2">, </span><span class="s1">useState </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">Search from </span><span class="s3">'./Components/Search.jsx'</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">API_BASE_URL </span><span class="s2">= </span><span class="s3">'https://api.themoviedb.org/3'</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">API_KEY </span><span class="s2">= </span><span class="s0">import</span><span class="s2">.</span><span class="s1">meta</span><span class="s2">.</span><span class="s1">env</span><span class="s2">.</span><span class="s1">VITE_API_KEY</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">API_OPTIONS </span><span class="s2">= {</span>
+  <span class="s1">method</span><span class="s2">: </span><span class="s3">'GET'</span><span class="s2">,</span>
+  <span class="s1">headers</span><span class="s2">: {</span>
+    <span class="s1">accept</span><span class="s2">: </span><span class="s3">'application/json'</span><span class="s2">,</span>
+    <span class="s1">Authorization</span><span class="s2">: </span><span class="s3">`Bearer </span><span class="s1">$</span><span class="s2">{</span><span class="s1">API_KEY</span><span class="s2">}</span><span class="s3">`</span><span class="s2">,</span>
+  <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">const </span><span class="s1">App </span><span class="s2">= () =&gt; {</span>
+  <span class="s0">const </span><span class="s2">[</span><span class="s1">searchTerm</span><span class="s2">, </span><span class="s1">setSearchTerm</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+
+  <span class="s0">const </span><span class="s2">[</span><span class="s1">errorMessage</span><span class="s2">, </span><span class="s1">setErrorMessage</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+
+  <span class="s0">const </span><span class="s1">fetchMovies </span><span class="s2">= </span><span class="s1">async </span><span class="s2">() =&gt; {</span>
+    <span class="s0">try</span><span class="s2">{</span>
+      <span class="s0">const </span><span class="s1">endpoint </span><span class="s2">= </span><span class="s3">`</span><span class="s1">$</span><span class="s2">{</span><span class="s1">API_BASE_URL</span><span class="s2">}</span><span class="s3">/discover/movie?sort_by=popularity.desc`</span><span class="s2">;</span>
+
+      <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span><span class="s1">endpoint</span><span class="s2">, </span><span class="s1">API_OPTIONS</span><span class="s2">);</span>
+
+      <span class="s0">if</span><span class="s2">(!</span><span class="s1">response</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">){</span>
+        <span class="s0">throw new </span><span class="s1">Error</span><span class="s2">(</span><span class="s3">'Could not find movie data'</span><span class="s2">);</span>
+      <span class="s2">}</span>
+      <span class="s0">const </span><span class="s1">data </span><span class="s2">= </span><span class="s0">await </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+
+      <span class="s1">console</span><span class="s2">.</span><span class="s1">log</span><span class="s2">(</span><span class="s1">data</span><span class="s2">);</span>
+    <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">error</span><span class="s2">){</span>
+      <span class="s1">console</span><span class="s2">.</span><span class="s1">error</span><span class="s2">(</span><span class="s3">`Error fetching movies </span><span class="s1">$</span><span class="s2">{</span><span class="s1">error</span><span class="s2">}</span><span class="s3">`</span><span class="s2">);</span>
+      <span class="s1">setErrorMessage</span><span class="s2">(</span><span class="s3">'Error fetching movies please try again.'</span><span class="s2">);</span>
+    <span class="s2">}</span>
+  <span class="s2">}</span>
+
+  <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+  <span class="s1">fetchMovies</span><span class="s2">();</span>
+  <span class="s2">}, [])</span>
+
+  <span class="s0">return </span><span class="s2">(</span>
+    <span class="s4">&lt;main&gt;</span>
+      <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;pattern bg-indigo-950&quot;</span><span class="s4">/&gt;</span>
+
+      <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;wrapper&quot;</span><span class="s4">&gt;</span>
+        <span class="s4">&lt;header&gt;</span>
+          <span class="s4">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;./src/assets/hero.png&quot; </span><span class="s2">alt</span><span class="s3">=&quot;Hero Banner&quot; </span><span class="s4">/&gt;</span>
+          <span class="s4">&lt;h1 </span><span class="s2">className</span><span class="s3">=&quot;text-center text-3xl font-bold&quot;</span><span class="s4">&gt;</span><span class="s1">Search For </span><span class="s4">&lt;span </span><span class="s2">className</span><span class="s3">=&quot;text-gradient&quot;</span><span class="s4">&gt;</span><span class="s1">Movies</span><span class="s4">&lt;/span&gt; </span><span class="s1">You Enjoy</span><span class="s4">&lt;/h1&gt;</span>
+
+        <span class="s4">&lt;Search </span><span class="s2">searchTerm</span><span class="s3">=</span><span class="s2">{</span><span class="s1">searchTerm</span><span class="s2">} setSearchTerm</span><span class="s3">=</span><span class="s2">{</span><span class="s1">setSearchTerm</span><span class="s2">} </span><span class="s4">/&gt;</span>
+        <span class="s4">&lt;/header&gt;</span>
+        <span class="s4">&lt;section </span><span class="s2">className</span><span class="s3">=&quot;all-movies&quot;</span><span class="s4">&gt;</span>
+          <span class="s4">&lt;h2&gt;</span><span class="s1">All movies</span><span class="s4">&lt;/h2&gt;</span>
+
+          <span class="s2">{</span><span class="s1">errorMessage </span><span class="s2">&amp;&amp; </span><span class="s4">&lt;p </span><span class="s2">className</span><span class="s3">=&quot;text-red-600&quot;</span><span class="s4">&gt;</span><span class="s2">{</span><span class="s1">errorMessage</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span><span class="s2">}</span>
+        <span class="s4">&lt;/section&gt;</span>
+      <span class="s4">&lt;/div&gt;</span>
+    <span class="s4">&lt;/main&gt;</span>
+  <span class="s2">);</span>
+<span class="s2">};</span>
+
+<span class="s0">export default </span><span class="s1">App</span><span class="s2">;</span></pre>
+</body>
+</html>
